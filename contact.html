@@ -25,7 +25,7 @@
     <div class="subpage-hero">
       <h1 class="page-title">联系我</h1>
       <p class="page-lede">
-        合作、交流或只是打个招呼，都可以通过下面方式找到我；表单会使用系统邮件客户端发送（需本机已配置邮箱）。
+        合作、交流或只是打个招呼，欢迎通过表单留言或直接发邮件；本页表单为前端演示，不会发送到服务器。
       </p>
     </div>
 
@@ -52,27 +52,129 @@
 
       <div class="contact-card">
         <h2>发送留言</h2>
-        <p>填写后提交将调用默认邮件客户端；若无反应，请改用左侧邮箱地址。</p>
-        <form action="mailto:hello@example.com" method="post" enctype="text/plain">
+        <p>带 <span aria-hidden="true">*</span> 为必填。校验通过后仅在本页提示成功，数据不会上传。</p>
+        <form id="contact-form" class="contact-form" novalidate>
           <div class="form-group">
-            <label for="contact-name">称呼</label>
-            <input id="contact-name" name="称呼" type="text" autocomplete="name" placeholder="怎么称呼您" />
+            <label for="contact-name">姓名 <span class="req" aria-hidden="true">*</span></label>
+            <input
+              id="contact-name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              placeholder="您的称呼"
+              aria-describedby="contact-name-error"
+              aria-required="true"
+            />
+            <span id="contact-name-error" class="form-field-error" hidden role="alert"></span>
           </div>
           <div class="form-group">
-            <label for="contact-email">回信邮箱</label>
-            <input id="contact-email" name="回信邮箱" type="email" autocomplete="email" placeholder="you@example.com" />
+            <label for="contact-email">邮箱 <span class="req" aria-hidden="true">*</span></label>
+            <input
+              id="contact-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              placeholder="you@example.com"
+              aria-describedby="contact-email-error"
+              aria-required="true"
+            />
+            <span id="contact-email-error" class="form-field-error" hidden role="alert"></span>
           </div>
           <div class="form-group">
-            <label for="contact-body">正文</label>
-            <textarea id="contact-body" name="正文" placeholder="想聊的主题、时间段或相关链接……"></textarea>
+            <label for="contact-message">消息内容 <span class="req" aria-hidden="true">*</span></label>
+            <textarea
+              id="contact-message"
+              name="message"
+              placeholder="想聊的主题、时间或相关链接……"
+              aria-describedby="contact-message-error"
+              aria-required="true"
+            ></textarea>
+            <span id="contact-message-error" class="form-field-error" hidden role="alert"></span>
           </div>
-          <button class="btn-primary" type="submit">通过邮件发送</button>
-          <p class="form-note">
-            演示站点未接后端；正式上线时可替换为 Formspree、Getform 或自建 API。
-          </p>
+          <button class="btn-primary" type="submit">提交留言</button>
+          <p class="form-note">演示用途：无后端接口。接入服务时可将校验逻辑保留，再配置真实 <code>action</code>。</p>
+          <div
+            id="form-success"
+            class="form-success"
+            tabindex="-1"
+            role="status"
+            aria-live="polite"
+            hidden
+          >
+            感谢您的留言！
+          </div>
         </form>
       </div>
     </div>
   </main>
+  <script>
+    (function () {
+      var form = document.getElementById("contact-form");
+      var successEl = document.getElementById("form-success");
+      var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      function setFieldError(fieldId, message) {
+        var input = document.getElementById(fieldId);
+        var err = document.getElementById(fieldId + "-error");
+        if (!input || !err) return;
+        if (message) {
+          input.setAttribute("aria-invalid", "true");
+          input.classList.add("form-input--invalid");
+          err.textContent = message;
+          err.hidden = false;
+        } else {
+          input.removeAttribute("aria-invalid");
+          input.classList.remove("form-input--invalid");
+          err.textContent = "";
+          err.hidden = true;
+        }
+      }
+
+      function clearAllErrors() {
+        setFieldError("contact-name", "");
+        setFieldError("contact-email", "");
+        setFieldError("contact-message", "");
+      }
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        successEl.hidden = true;
+
+        var name = document.getElementById("contact-name").value.trim();
+        var email = document.getElementById("contact-email").value.trim();
+        var message = document.getElementById("contact-message").value.trim();
+
+        clearAllErrors();
+
+        var valid = true;
+        if (!name) {
+          setFieldError("contact-name", "请填写姓名");
+          valid = false;
+        }
+        if (!email) {
+          setFieldError("contact-email", "请填写邮箱");
+          valid = false;
+        } else if (!emailPattern.test(email)) {
+          setFieldError("contact-email", "请输入有效的邮箱地址");
+          valid = false;
+        }
+        if (!message) {
+          setFieldError("contact-message", "请填写消息内容");
+          valid = false;
+        }
+
+        if (!valid) {
+          var firstInvalid = form.querySelector(".form-input--invalid");
+          if (firstInvalid) firstInvalid.focus();
+          return;
+        }
+
+        form.reset();
+        clearAllErrors();
+        successEl.hidden = false;
+        successEl.focus();
+      });
+    })();
+  </script>
 </body>
 </html>

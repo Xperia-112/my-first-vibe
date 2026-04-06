@@ -645,6 +645,11 @@ h1 {
   color: var(--text-muted);
 }
 
+.form-group label .req {
+  color: var(--accent);
+  font-weight: 600;
+}
+
 .form-group input,
 .form-group textarea {
   width: 100%;
@@ -667,6 +672,36 @@ h1 {
 .form-group textarea {
   min-height: 7rem;
   resize: vertical;
+}
+
+.form-field-error {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #f0a8a8;
+}
+
+.form-group input.form-input--invalid,
+.form-group textarea.form-input--invalid {
+  border-color: rgba(240, 168, 168, 0.55);
+}
+
+.form-success {
+  margin-top: 1.25rem;
+  padding: 1rem 1.15rem;
+  border-radius: 10px;
+  border: 1px solid rgba(228, 212, 184, 0.35);
+  background: var(--accent-dim);
+  color: var(--accent);
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.45;
+}
+
+.form-success:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 .btn-primary {
