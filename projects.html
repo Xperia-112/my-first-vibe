@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>项目 — Xperia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&family=Figtree:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-logo" href="index.html">Xperia</a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="index.html" class="site-nav__link">首页</a>
+        <a href="projects.html" class="site-nav__link site-nav__link--active" aria-current="page">项目</a>
+        <a href="contact.html" class="site-nav__link">联系我</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell shell--subpage">
+    <div class="subpage-hero">
+      <h1 class="page-title">项目详情</h1>
+      <p class="page-lede">
+        以下是近期个人作品的说明与栈信息；数据为演示占位，可按需替换为真实仓库与线上地址。
+      </p>
+      <ul class="anchor-nav" aria-label="跳转到项目">
+        <li><a href="#xingtu">星图笔记</a></li>
+        <li><a href="#liuguang">流光面板</a></li>
+        <li><a href="#qingyu">轻语 CLI</a></li>
+      </ul>
+    </div>
+
+    <div class="project-detail-list">
+      <article id="xingtu" class="project-detail">
+        <h2>星图笔记</h2>
+        <p class="project-detail__meta">本地优先 · 知识图谱 · 全文搜索</p>
+        <div class="project-detail__body">
+          <p>
+            星图笔记面向长期沉淀的读书笔记与技术草稿，强调离线可用与数据自有。笔记之间通过双向链接构成图谱，可在二维画布上浏览关联强度与孤岛节点。
+          </p>
+          <p>
+            搜索层对 Markdown 正文与元数据建索引，支持前缀匹配与短语高亮；附件与图片以内容寻址存于本地目录，便于备份与同步。
+          </p>
+        </div>
+        <p class="project-detail__list-title">亮点</p>
+        <ul class="features">
+          <li>块级引用与 Daily Notes 模板，减少日常启动成本</li>
+          <li>图谱布局采用力导向 + 固定锚点，避免每次打开完全重排</li>
+          <li>导出为静态 HTML 站点，方便托管在任意对象存储</li>
+        </ul>
+        <ul class="project-tech" aria-label="技术栈">
+          <li>TypeScript</li>
+          <li>SQLite</li>
+          <li>Electron</li>
+        </ul>
+      </article>
+
+      <article id="liuguang" class="project-detail">
+        <h2>流光面板</h2>
+        <p class="project-detail__meta">仪表盘 · 部件化 · 轻后端</p>
+        <div class="project-detail__body">
+          <p>
+            流光面板把天气、待办与会话未读的摘要压到一屏内，采用可拖拽栅格，让用户按作息排列信息密度。部件通过小型适配器拉取第三方 API，失败时降级显示缓存与重试入口。
+          </p>
+          <p>
+            前端以组件库约束间距与暗色主题变量，保证在桌面与平板上触控区域一致；构建链路支持环境变量注入，便于区分演示与自用部署。
+          </p>
+        </div>
+        <p class="project-detail__list-title">亮点</p>
+        <ul class="features">
+          <li>部件懒加载与交错骨架屏，首屏时间可控</li>
+          <li>订阅模块支持 OPML 导入与轮询退避</li>
+          <li>一键导出布局 JSON，方便在设备间迁移</li>
+        </ul>
+        <ul class="project-tech" aria-label="技术栈">
+          <li>React</li>
+          <li>Vite</li>
+          <li>Tailwind</li>
+        </ul>
+      </article>
+
+      <article id="qingyu" class="project-detail">
+        <h2>轻语 CLI</h2>
+        <p class="project-detail__meta">命令行 · 批处理 · 安全预览</p>
+        <div class="project-detail__body">
+          <p>
+            轻语 CLI 针对摄影与视频素材目录常见混乱场景：重复拷贝、乱序后缀与散落 RAW。工具在真正写入前总是先输出 dry-run 表，并支持按正则分批应用规则链。
+          </p>
+          <p>
+            并行遍历与哈希去重在 Rayon 上完成；进度条与日志级别遵循 <code style="color: var(--text); font-size: 0.85em">RUST_LOG</code> 约定，方便接入脚本与 CI。
+          </p>
+        </div>
+        <p class="project-detail__list-title">亮点</p>
+        <ul class="features">
+          <li>规则链可组合：扩展名规范化 → 去重 → 按月归档</li>
+          <li>撤销日志记录每次改动的 JSON，便于人工回滚</li>
+          <li>跨平台路径与 Unicode 文件名测试覆盖</li>
+        </ul>
+        <ul class="project-tech" aria-label="技术栈">
+          <li>Rust</li>
+          <li>Clap</li>
+          <li>Rayon</li>
+        </ul>
+      </article>
+    </div>
+  </main>
+</body>
+</html>
